@@ -57,7 +57,7 @@ Defined in `src/content/config.ts` (Zod), edited via Keystatic (`keystatic.confi
 - **releases** (`src/content/releases/*.json`): `{ title, year, note_es?, note_en?, tag_es?, tag_en?, bandcamp_id?, bandcamp_url?, spotify_url? }`. Sorted by year desc; newest gets `.featured` styling and auto-loads its player. `bandcamp_id` is the numeric album ID for the embedded player. 3 releases have no Bandcamp album (Cucusonic, IF, Los Caminos) and use a Spotify embed from `spotify_url` instead.
 - **Cover art**: by convention at `src/assets/covers/<release slug>.jpg` (loaded via `src/lib/media.ts`). Shown on the release page, optimized by `astro:assets`, and used as that page's `og:image` and JSON-LD `image`.
 - **collaborators** (`src/content/collaborators/*.json`): `{ name, role_es, role_en }`. Rendered with a priority list first (Eno, Sosa, Herbert, Dear, Ford), then alphabetical.
-- **highlights** (singleton `src/content/highlights/index.json`): `items: [{ label_es?, label_en?, title, description_es?, description_en?, link? }]`, the 3 intro threads. Internal links (`/music/...`) get the `/es` prefix on the Spanish home; external links open in a new tab.
+- **highlights** (singleton `src/content/highlights/index.json`): `items: [{ label_es?, label_en?, title, title_es?, description_es?, description_en?, link? }]`, the 3 intro threads. Internal links (`/music/...`) get the `/es` prefix on the Spanish home; external links open in a new tab.
 
 **Important**: `getCollection()` returns an array directly. Do NOT call `.all()` on it.
 

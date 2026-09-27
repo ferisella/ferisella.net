@@ -45,7 +45,7 @@ const collaboratorsList = [
         {...(item.link?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
       >
         <div class="thread-label">{es ? (item.label_es || item.label_en) : (item.label_en || item.label_es)}</div>
-        <div class="thread-title">{item.title}</div>
+        <div class="thread-title">{es ? (item.title_es || item.title) : item.title}</div>
         <div class="thread-meta">{es ? (item.description_es || item.description_en) : (item.description_en || item.description_es)}</div>
       </a>
     ))}
@@ -158,8 +158,8 @@ const collaboratorsList = [
           "Since 2020 I've lived in Madrid. I'm a father. I play piano almost every night, on a Nord Grand surrounded by a Prophet Rev 2, a semi-modular Moog, and a Zen Delay. I was on the Merlin board (2024-25), I'm a founding member of Brian Eno's EarthPercent Music Committee, and limbo/ is a founding partner of Sounds Right, the project that won the 2025 Cannes Lions Grand Prix for crediting nature as an artist on Spotify. I write every month in The Music of Conversation, which this year became a podcast too. We built limbo/Chat, the music industry's first MCP server."
         )}</p>
         <p>{t(
-          'Sigo publicando música bajo mi propio sello, The Piano Label. En 2024 salió «My Father’s Heart», un concierto para piano y latido construido sobre los últimos latidos grabados del corazón de mi papá. Empezó como una forma de atravesar el duelo durante la pandemia. Terminó siendo, quizá, la pieza más honesta que hice nunca.',
-          "I keep releasing music on my own label, The Piano Label. In 2024 came 'My Father's Heart,' a concert for piano and heartbeat, built on the last recorded heartbeats of my father's heart. It started as a way to move through grief during the pandemic. It ended up being, perhaps, the most honest thing I've ever made."
+          'Sigo publicando música bajo mi propio sello, The Piano Label. En 2024 salió «My Father’s Heart», un concierto para piano y latido, construido sobre la última grabación del corazón de mi papá. Empezó como una forma de atravesar el duelo durante la pandemia. Terminó siendo, quizá, la pieza más honesta que hice nunca.',
+          "I keep releasing music on my own label, The Piano Label. In 2024 came 'My Father's Heart,' a concert for piano and heartbeat, built on my father's last recorded heartbeats. It started as a way to move through grief during the pandemic. It ended up being, perhaps, the most honest thing I've ever made."
         )}</p>
         <p>{t('Lo de siempre: piano y código, a la vez.', 'Same as ever: piano and code, at once.')}</p>
       </div>

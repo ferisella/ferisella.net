@@ -32,6 +32,7 @@ const highlights = defineCollection({
         label_es: z.string().optional(),
         label_en: z.string().optional(),
         title: z.string(),
+        title_es: z.string().optional(),
         description_es: z.string().optional(),
         description_en: z.string().optional(),
         link: z.string().optional(),

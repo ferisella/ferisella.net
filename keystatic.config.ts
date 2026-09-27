@@ -103,6 +103,10 @@ export default config({
               label: 'Title',
               validation: { length: { min: 1 } },
             }),
+            title_es: fields.text({
+              label: 'Title (Spanish, optional)',
+              description: 'Only if the Spanish title differs',
+            }),
             description_es: fields.text({
               label: 'Description (Spanish)',
               multiline: true,
