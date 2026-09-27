@@ -508,6 +508,22 @@ section:first-of-type { border-top: none; padding-top: 18vh; }
   margin-bottom: 14px;
 }
 .bc-link { font-size: 14px; }
+.release-page-head.has-cover {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  align-items: end;
+}
+.release-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 1px 0 var(--rule);
+}
+.release-page-head.has-cover { margin-bottom: 36px; }
+.release-page-head.has-cover .release-page-title { margin-bottom: 0; }
 
 /* ---------- LIMBO ---------- */
 .pullquote {
@@ -644,6 +660,8 @@ footer {
   section { padding: 8vh 0; }
   #intro { padding-top: 14vh; min-height: 80vh; }
   .release-hero { padding-top: 18vh; }
+  .release-page-head.has-cover { grid-template-columns: 1fr; gap: 28px; }
+  .release-cover { max-width: 60vw; }
 }
 
 /* ---------- Entrada animada ---------- */

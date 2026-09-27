@@ -11,6 +11,7 @@ const releases = defineCollection({
     tag_en: z.string().optional(),
     bandcamp_id: z.string().optional(),
     bandcamp_url: z.string().optional(),
+    spotify_url: z.string().optional(),
   }),
 });
 
@@ -31,7 +32,8 @@ const highlights = defineCollection({
         label_es: z.string().optional(),
         label_en: z.string().optional(),
         title: z.string(),
-        description: z.string().optional(),
+        description_es: z.string().optional(),
+        description_en: z.string().optional(),
         link: z.string().optional(),
       })
     ),

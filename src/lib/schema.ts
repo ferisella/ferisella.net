@@ -9,7 +9,7 @@ export const personSchema = {
   url: SITE,
   jobTitle: 'Pianist, Music Producer, Entrepreneur',
   description:
-    'Pianist, music producer, and co-founder of limbo/ — independent music distribution infrastructure. Latin Grammy-nominated. EarthPercent founding committee member with Brian Eno.',
+    'Pianist, music producer, and co-founder of limbo/, independent music distribution infrastructure. Latin Grammy-nominated. EarthPercent founding committee member with Brian Eno.',
   birthPlace: 'Buenos Aires, Argentina',
   nationality: 'Argentine',
   worksFor: {
@@ -29,7 +29,6 @@ export const personSchema = {
   award: [
     'Latin Grammy Nomination',
     'British Council Young Creative Entrepreneur of the Year (×2)',
-    'Cannes Lions Grand Prix 2025 — Sounds Right',
   ],
   sameAs: [
     'https://www.linkedin.com/in/ferisella/',
@@ -48,6 +47,7 @@ interface ReleaseData {
   tag_es?: string;
   tag_en?: string;
   bandcamp_url?: string;
+  spotify_url?: string;
 }
 
 function releaseType(data: ReleaseData): string | undefined {
@@ -58,8 +58,9 @@ function releaseType(data: ReleaseData): string | undefined {
   return undefined;
 }
 
-export function albumSchema(data: ReleaseData, pageUrl: string) {
+export function albumSchema(data: ReleaseData, pageUrl: string, image?: string) {
   const type = releaseType(data);
+  const sameAs = [data.bandcamp_url, data.spotify_url].filter(Boolean);
   return {
     '@context': 'https://schema.org',
     '@type': 'MusicAlbum',
@@ -68,6 +69,7 @@ export function albumSchema(data: ReleaseData, pageUrl: string) {
     byArtist: { '@type': 'Person', name: 'Fer Isella', url: SITE },
     url: pageUrl,
     ...(type ? { albumReleaseType: `https://schema.org/${type}` } : {}),
-    ...(data.bandcamp_url ? { sameAs: [data.bandcamp_url] } : {}),
+    ...(image ? { image } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
   };
 }

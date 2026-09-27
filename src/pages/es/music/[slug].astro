@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import ReleaseDetail from '../../../components/ReleaseDetail.astro';
+import { getImage } from 'astro:assets';
+import { getCover } from '../../../lib/media';
 import { albumSchema, SITE } from '../../../lib/schema';
 
 export async function getStaticPaths() {
@@ -17,10 +19,14 @@ const d = release.data;
 const path = `/music/${release.id}/`;
 const title = `${d.title} (${d.year}) · Fer Isella`;
 const description = d.note_es || d.note_en || `${d.title}, publicado por Fer Isella en ${d.year}.`;
-const schema = albumSchema(d, `${SITE}/es${path}`);
+const cover = getCover(release.id);
+const ogImage = cover
+  ? `${SITE}${(await getImage({ src: cover, width: Math.min(cover.width, 1200), format: 'jpg' })).src}`
+  : undefined;
+const schema = albumSchema(d, `${SITE}/es${path}`, ogImage);
 ---
 
-<Base lang="es" title={title} description={description} path={path} ogType="music.album">
+<Base lang="es" title={title} description={description} path={path} ogType="music.album" ogImage={ogImage} ogImageAlt={ogImage ? `Portada de ${d.title}` : undefined}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </Fragment>

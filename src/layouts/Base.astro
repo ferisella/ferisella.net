@@ -19,6 +19,11 @@ interface Props {
   ogType?: string;
   ogTitle?: string;
   ogDescription?: string;
+  /** Páginas fuera del índice (404): sin canonical ni hreflang */
+  noindex?: boolean;
+  /** URL absoluta de la imagen para compartir (por defecto, og-image.jpg) */
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
 const {
@@ -26,6 +31,9 @@ const {
   title,
   description,
   path,
+  noindex = false,
+  ogImage,
+  ogImageAlt = 'Fer Isella at the piano',
   ogType = 'website',
   ogTitle = Astro.props.title,
   ogDescription = Astro.props.description,
@@ -48,20 +56,32 @@ const home = es ? '/es/' : '/';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={currentUrl}>
-<link rel="alternate" hreflang="en" href={enUrl}>
-<link rel="alternate" hreflang="es" href={esUrl}>
-<link rel="alternate" hreflang="x-default" href={enUrl}>
+{noindex ? (
+  <meta name="robots" content="noindex">
+) : (
+  <Fragment>
+    <link rel="canonical" href={currentUrl}>
+    <link rel="alternate" hreflang="en" href={enUrl}>
+    <link rel="alternate" hreflang="es" href={esUrl}>
+    <link rel="alternate" hreflang="x-default" href={enUrl}>
+  </Fragment>
+)}
 
 <!-- Open Graph -->
 <meta property="og:type" content={ogType}>
 <meta property="og:url" content={currentUrl}>
 <meta property="og:title" content={ogTitle}>
 <meta property="og:description" content={ogDescription}>
-<meta property="og:image" content={`${SITE}/og-image.jpg`}>
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fer Isella at the piano">
+{ogImage ? (
+  <meta property="og:image" content={ogImage}>
+) : (
+  <Fragment>
+    <meta property="og:image" content={`${SITE}/og-image.jpg`}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+  </Fragment>
+)}
+<meta property="og:image:alt" content={ogImageAlt}>
 <meta property="og:locale" content={es ? 'es_ES' : 'en_US'}>
 <meta property="og:locale:alternate" content={es ? 'en_US' : 'es_ES'}>
 
@@ -70,7 +90,7 @@ const home = es ? '/es/' : '/';
 <meta name="twitter:site" content="@FerIsella">
 <meta name="twitter:title" content={ogTitle}>
 <meta name="twitter:description" content={ogDescription}>
-<meta name="twitter:image" content={`${SITE}/og-image.jpg`}>
+<meta name="twitter:image" content={ogImage || `${SITE}/og-image.jpg`}>
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
@@ -96,7 +116,7 @@ const home = es ? '/es/' : '/';
     <a href={`${home}#musica`}>{t('Música', 'Music')}</a>
     <a href={`${home}#bio`}>Bio</a>
     <a href={`${home}#limbo`}>limbo/</a>
-    <a href="https://www.youtube.com/@ferisella" target="_blank" rel="noopener">Podcast</a>
+    <a href="https://www.youtube.com/@FerIsella/podcasts" target="_blank" rel="noopener">Podcast</a>
   </div>
   <div class="nav-tools">
     <a id="lang-toggle" href={altPath} aria-label={t('Switch to English', 'Cambiar a español')}>{t('EN', 'ES')}</a>
@@ -134,6 +154,10 @@ const home = es ? '/es/' : '/';
     <div class="footer-col">
       <h5>{t('Contacto', 'Contact')}</h5>
       <ul>
+        <li>
+          <!-- El email se arma en JS para que los scrapers no lo lean del HTML -->
+          <a class="email-link" data-user="info" data-domain="limbomusic.com" href="https://limbomusic.com" target="_blank" rel="noopener">info [at] limbomusic.com</a>
+        </li>
         <li><a href="https://limbomusic.com" target="_blank" rel="noopener">limbomusic.com</a></li>
         <li><a href="https://themusicofconversation.substack.com/subscribe" target="_blank" rel="noopener">The Music of Conversation</a></li>
       </ul>
@@ -148,6 +172,15 @@ const home = es ? '/es/' : '/';
 <script>
   // Año
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Email de contacto
+  document.querySelectorAll('.email-link').forEach(a => {
+    const addr = `${a.dataset.user}@${a.dataset.domain}`;
+    a.href = `mailto:${addr}`;
+    a.textContent = addr;
+    a.removeAttribute('target');
+    a.removeAttribute('rel');
+  });
 
   // Tema (el atributo inicial ya se aplicó en un script inline en el head,
   // respetando localStorage y prefers-color-scheme, para evitar el flash)
@@ -182,21 +215,30 @@ const home = es ? '/es/' : '/';
     localStorage.setItem('lang-pref', root.lang === 'es' ? 'en' : 'es');
   });
 
-  // Players de Bandcamp (carga perezosa: el iframe solo se crea al pedirlo)
+  // Players de Bandcamp o Spotify (carga perezosa: el iframe solo se crea al pedirlo)
   const playerColors = () => root.getAttribute('data-theme') === 'dark'
     ? { bg: '1A1814', link: 'E57B4E' }
     : { bg: 'EDE7D9', link: '9C3B1F' };
   const buildPlayer = (holder) => {
-    const { bg, link } = playerColors();
     const large = holder.dataset.size === 'large';
-    const params = large
-      ? `size=large/bgcol=${bg}/linkcol=${link}/tracklist=true/artwork=small/transparent=true`
-      : `size=small/bgcol=${bg}/linkcol=${link}/transparent=true`;
     const iframe = document.createElement('iframe');
-    iframe.title = 'Bandcamp player';
     iframe.loading = 'lazy';
-    iframe.style.cssText = `border:0;width:100%;height:${large ? 472 : 42}px;`;
-    iframe.src = `https://bandcamp.com/EmbeddedPlayer/album=${holder.dataset.album}/${params}/`;
+    if (holder.dataset.spotify) {
+      // Spotify no acepta colores propios; theme=0 es su variante oscura
+      const dark = root.getAttribute('data-theme') === 'dark';
+      iframe.title = 'Spotify player';
+      iframe.allow = 'encrypted-media; clipboard-write; fullscreen; picture-in-picture';
+      iframe.style.cssText = `border:0;border-radius:12px;width:100%;height:${large ? 352 : 80}px;`;
+      iframe.src = `${holder.dataset.spotify}?utm_source=generator${dark ? '&theme=0' : ''}`;
+    } else {
+      const { bg, link } = playerColors();
+      const params = large
+        ? `size=large/bgcol=${bg}/linkcol=${link}/tracklist=true/artwork=small/transparent=true`
+        : `size=small/bgcol=${bg}/linkcol=${link}/transparent=true`;
+      iframe.title = 'Bandcamp player';
+      iframe.style.cssText = `border:0;width:100%;height:${large ? 472 : 42}px;`;
+      iframe.src = `https://bandcamp.com/EmbeddedPlayer/album=${holder.dataset.album}/${params}/`;
+    }
     holder.replaceChildren(iframe);
     holder.classList.add('bc-loaded');
     holder.closest('.release-player')?.classList.add('loaded');

@@ -49,6 +49,10 @@ export default config({
           label: 'Bandcamp URL',
           description: 'Full album URL, e.g., https://ferisella.bandcamp.com/album/my-heart',
         }),
+        spotify_url: fields.text({
+          label: 'Spotify URL',
+          description: 'Album or track URL. Used for the player when there is no Bandcamp album. Cover art: src/assets/covers/<slug>.jpg',
+        }),
       },
     }),
 
@@ -99,8 +103,12 @@ export default config({
               label: 'Title',
               validation: { length: { min: 1 } },
             }),
-            description: fields.text({
-              label: 'Description',
+            description_es: fields.text({
+              label: 'Description (Spanish)',
+              multiline: true,
+            }),
+            description_en: fields.text({
+              label: 'Description (English)',
               multiline: true,
             }),
             link: fields.text({

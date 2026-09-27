@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { spotifyEmbed } from '../lib/media';
 
 interface Props {
   lang: 'en' | 'es';
@@ -38,10 +39,14 @@ const collaboratorsList = [
 
   <div class="intro-threads">
     {highlightsData.map((item) => (
-      <a href={item.link || '#'} class="thread">
+      <a
+        href={item.link?.startsWith('/') && es ? `/es${item.link}` : (item.link || '#')}
+        class="thread"
+        {...(item.link?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+      >
         <div class="thread-label">{es ? (item.label_es || item.label_en) : (item.label_en || item.label_es)}</div>
         <div class="thread-title">{item.title}</div>
-        <div class="thread-meta">{item.description}</div>
+        <div class="thread-meta">{es ? (item.description_es || item.description_en) : (item.description_en || item.description_es)}</div>
       </a>
     ))}
   </div>
@@ -55,7 +60,7 @@ const collaboratorsList = [
   </div>
   <div class="section-body">
     <div class="meta">
-      2007—2025<br>
+      2007–2025<br>
       {t('Piano, ambient,', 'Piano, ambient,')}<br>
       nu-jazz, folk
     </div>
@@ -74,13 +79,13 @@ const collaboratorsList = [
                   {es ? (release.data.note_es || release.data.note_en) : (release.data.note_en || release.data.note_es)}
                 </div>
               )}
-              {release.data.bandcamp_id && (
+              {(release.data.bandcamp_id || spotifyEmbed(release.data.spotify_url)) && (
                 <div class="release-player">
                   <button type="button" class="release-listen">{t('Escuchar', 'Listen')}</button>
                   <div
                     class="bc-player"
                     data-album={release.data.bandcamp_id}
-                    data-url={release.data.bandcamp_url}
+                    data-spotify={release.data.bandcamp_id ? undefined : spotifyEmbed(release.data.spotify_url)}
                     data-autoload={index === 0 ? '' : undefined}
                   ></div>
                 </div>
@@ -129,7 +134,7 @@ const collaboratorsList = [
         )}</p>
         <p>{t(
           'A los nueve años empecé a estudiar música después de sacar de oído «El Himno a la Alegría» de Beethoven en un organito Casio. Era un apasionado de la tecnología desde chico: construía mis propios "studio recordings" hackeando tapes y cualquier aparato electrónico que hubiera en casa. A los veinte ya estaba produciendo para Sony Music, arrancando con Soledad Pastorutti. Quince discos de oro y platino, millones de copias vendidas. Pero lo que yo quería, en el fondo, era estudiar música.',
-          "At nine I started studying music after picking out Beethoven's 'Ode to Joy' by ear on a Casio. I was obsessed with technology from an early age — building my own studio recordings by hacking tapes and whatever electronics were around the house. By twenty I was already producing for Sony Music, starting with Soledad Pastorutti. Fifteen gold and platinum records, millions of copies sold. But what I really wanted, deep down, was to study music."
+          "At nine I started studying music after picking out Beethoven's 'Ode to Joy' by ear on a Casio. I was obsessed with technology from an early age, building my own studio recordings by hacking tapes and whatever electronics were around the house. By twenty I was already producing for Sony Music, starting with Soledad Pastorutti. Fifteen gold and platinum records, millions of copies sold. But what I really wanted, deep down, was to study music."
         )}</p>
       </div>
       <div class="bio-scene">
@@ -143,7 +148,7 @@ const collaboratorsList = [
         <h3>limbo/</h3>
         <p>{t(
           'Volví a Buenos Aires y en 2006, con Cinthia Novick, fundamos limbo/. Ripeábamos CDs en una sola PC para iTunes. Fuimos una de las primeras empresas latinoamericanas en firmar con la tienda. En el camino fuimos sello, festival, agencia, distribuidora. El British Council me nombró dos veces Young Creative Entrepreneur of the Year. Coordiné música en el MICA (Mercado de Industrias Culturales Argentinas) durante cinco años. Cuando la pandemia nos sacó del aire, limbo/ se redefinió como infraestructura B2B: APIs, white-label, integraciones DDEX. Lo que empezó como un micro-sello hoy es la infraestructura invisible por donde transita gran parte de la música independiente global.',
-          "I came back to Buenos Aires and in 2006, with Cinthia Novick, we founded limbo/. We ripped CDs on a single PC for iTunes. We were one of the first Latin American companies to sign with the store. Along the way we were a label, a festival, an agency, a distributor. The British Council named me Young Creative Entrepreneur of the Year twice. I coordinated music at MICA (Argentina's Cultural Industries Market) for five years. When the pandemic cleared the air, limbo/ redefined itself as B2B infrastructure: APIs, white-label, DDEX integrations. What began as a micro-label is now the invisible infrastructure through which much of the world's independent music flows."
+          "I came back to Buenos Aires and in 2006, with Cinthia Novick, we founded limbo/. We ripped CDs on a single PC for iTunes. We were one of the first Latin American companies to sign with the store. Along the way we were a label, a festival, an agency, a distributor. The British Council named me Young Creative Entrepreneur of the Year twice. I coordinated music at MICA (Argentina's Cultural Industries Market) for five years. When the pandemic knocked us off the air, limbo/ redefined itself as B2B infrastructure: APIs, white-label, DDEX integrations. What began as a micro-label is now the invisible infrastructure through which much of the world's independent music flows."
         )}</p>
       </div>
       <div class="bio-scene">
@@ -153,8 +158,8 @@ const collaboratorsList = [
           "Since 2020 I've lived in Madrid. I'm a father. I play piano almost every night, on a Nord Grand surrounded by a Prophet Rev 2, a semi-modular Moog, and a Zen Delay. I was on the Merlin board (2024-25), I'm a founding member of Brian Eno's EarthPercent Music Committee, and limbo/ is a founding partner of Sounds Right, the project that won the 2025 Cannes Lions Grand Prix for crediting nature as an artist on Spotify. I write every month in The Music of Conversation, which this year became a podcast too. We built limbo/Chat, the music industry's first MCP server."
         )}</p>
         <p>{t(
-          'Sigo publicando música bajo mi propio sello, The Piano Label. En 2024 salió «My Father’s Heart», un concert para piano construido sobre los últimos latidos grabados del corazón de mi papá. Empezó como una forma de atravesar el duelo durante la pandemia. Terminó siendo, quizá, la pieza más honesta que hice nunca.',
-          "I keep releasing music on my own label, The Piano Label. In 2024 came 'My Father's Heart,' a piano concert built on the last recorded heartbeats of my father's heart. It started as a way to move through grief during the pandemic. It ended up being, perhaps, the most honest thing I've ever made."
+          'Sigo publicando música bajo mi propio sello, The Piano Label. En 2024 salió «My Father’s Heart», un concierto para piano y latido construido sobre los últimos latidos grabados del corazón de mi papá. Empezó como una forma de atravesar el duelo durante la pandemia. Terminó siendo, quizá, la pieza más honesta que hice nunca.',
+          "I keep releasing music on my own label, The Piano Label. In 2024 came 'My Father's Heart,' a concert for piano and heartbeat, built on the last recorded heartbeats of my father's heart. It started as a way to move through grief during the pandemic. It ended up being, perhaps, the most honest thing I've ever made."
         )}</p>
         <p>{t('Lo de siempre: piano y código, a la vez.', 'Same as ever: piano and code, at once.')}</p>
       </div>
@@ -205,7 +210,7 @@ const collaboratorsList = [
     </div>
     <div class="content">
       <p>{t(
-        'limbo/ existe porque la música independiente no podía seguir alquilándole la infraestructura a sus propios competidores. Durante veinte años construimos tecnología B2B de distribución —APIs, white-label, Music Blocks modulares, royalty reporting, protección contra streaming artificial, un MCP server conversacional— para sellos, agregadores y plataformas que no quieren depender de una major para existir.',
+        'limbo/ existe porque la música independiente no podía seguir alquilándole la infraestructura a sus propios competidores. Durante veinte años construimos tecnología B2B de distribución (APIs, white-label, Music Blocks modulares, royalty reporting, protección contra streaming artificial, un MCP server conversacional) para sellos, agregadores y plataformas que no quieren depender de una major para existir.',
         "limbo/ exists because independent music couldn't keep renting infrastructure from its own competitors. For twenty years we've been building B2B distribution technology (APIs, white-label, modular Music Blocks, royalty reporting, artificial-streaming protection, a conversational MCP server) for labels, aggregators, and platforms that refuse to depend on a major to exist."
       )}</p>
 

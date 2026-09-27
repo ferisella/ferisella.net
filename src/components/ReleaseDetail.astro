@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { getCover, spotifyEmbed } from '../lib/media';
 
 interface Props {
   lang: 'en' | 'es';
@@ -12,17 +14,39 @@ const d = release.data;
 const home = es ? '/es/' : '/';
 const note = es ? (d.note_es || d.note_en) : (d.note_en || d.note_es);
 const tag = es ? (d.tag_es || d.tag_en) : (d.tag_en || d.tag_es);
+const cover = getCover(release.id);
+const spotify = d.bandcamp_id ? undefined : spotifyEmbed(d.spotify_url);
 ---
 
 <section class="release-hero">
   <a href={`${home}#musica`} class="back-link">← {es ? 'Música' : 'Music'}</a>
-  <div class="release-page-meta">{d.year}{tag ? ` · ${tag}` : ''} · Fer Isella</div>
-  <h1 class="release-page-title">{d.title}</h1>
+  <div class={`release-page-head ${cover ? 'has-cover' : ''}`}>
+    {cover && (
+      <Image
+        src={cover}
+        alt={es ? `Portada de ${d.title}` : `${d.title} cover art`}
+        class="release-cover"
+        widths={[320, 640]}
+        sizes="(max-width: 860px) 60vw, 320px"
+        loading="eager"
+      />
+    )}
+    <div>
+      <div class="release-page-meta">{d.year}{tag ? ` · ${tag}` : ''} · Fer Isella</div>
+      <h1 class="release-page-title">{d.title}</h1>
+    </div>
+  </div>
   {note && <p class="release-page-note">{note}</p>}
   {d.bandcamp_id && (
     <div class="release-page-player">
-      <div class="bc-player" data-album={d.bandcamp_id} data-url={d.bandcamp_url} data-size="large" data-autoload></div>
+      <div class="bc-player" data-album={d.bandcamp_id} data-size="large" data-autoload></div>
       <a class="inline-link bc-link" href={d.bandcamp_url} target="_blank" rel="noopener">{es ? 'Escuchar en Bandcamp' : 'Listen on Bandcamp'} ↗</a>
+    </div>
+  )}
+  {spotify && (
+    <div class="release-page-player">
+      <div class="bc-player" data-spotify={spotify} data-size="large" data-autoload></div>
+      <a class="inline-link bc-link" href={d.spotify_url} target="_blank" rel="noopener">{es ? 'Escuchar en Spotify' : 'Listen on Spotify'} ↗</a>
     </div>
   )}
 </section>
