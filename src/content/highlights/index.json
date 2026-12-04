@@ -9,21 +9,20 @@
       "link": "/music/my-heart/"
     },
     {
+      "label_es": "Video",
+      "label_en": "Video",
+      "title": "Back to the Sea",
+      "description_es": "El remix de Jamie Lidell, con un video hecho por completo con robots e IA",
+      "description_en": "Jamie Lidell's remix, with a video made entirely by robots and AI",
+      "link": "https://www.youtube.com/watch?v=KirNxiDbXkY"
+    },
+    {
       "label_es": "Tecnología",
       "label_en": "Technology",
       "title": "limbo/Chat",
       "description_es": "Servidor MCP e integraciones LLM a medida",
       "description_en": "MCP server and custom LLM integrations",
       "link": "#limbo"
-    },
-    {
-      "label_es": "Serie",
-      "label_en": "Series",
-      "title": "Forbidden Songs",
-      "title_es": "Canciones Prohibidas",
-      "description_es": "Artistas cantan canciones prohibidas por las dictaduras argentinas.",
-      "description_en": "Artists sing songs banned by Argentina's dictatorships.",
-      "link": "https://www.youtube.com/@CancionesProhibidas"
     }
   ]
 }

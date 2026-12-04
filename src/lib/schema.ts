@@ -9,7 +9,7 @@ export const personSchema = {
   url: SITE,
   jobTitle: 'Pianist, Music Producer, Entrepreneur',
   description:
-    'Pianist, music producer, and co-founder of limbo/, independent music distribution infrastructure. Latin Grammy-nominated. EarthPercent founding committee member with Brian Eno.',
+    'Pianist, music producer, and co-founder of limbo/, independent music distribution infrastructure. Latin Grammy-nominated. Founding member of Brian Eno’s EarthPercent.',
   birthPlace: 'Buenos Aires, Argentina',
   nationality: 'Argentine',
   worksFor: {
